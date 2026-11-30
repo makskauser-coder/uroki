@@ -212,7 +212,7 @@ start:function(o){
   exHost=document.getElementById('ex');
   cleanHost=document.getElementById('clean');
   progEl=document.getElementById('progress-n');
-  if(window.Uroki) window.Uroki.init({id:o.id,title:o.title,subject:o.subject,lang:o.lang});
+  if(window.Uroki) window.Uroki.init({id:o.id,title:o.title,subject:o.subject,lang:o.lang,inherit:o.inherit});
   bump();
   return Lesson;
 },

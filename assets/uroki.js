@@ -68,7 +68,7 @@ var TXT={
 function read(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
 function write(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
 
-var L=TXT.ru, topic=null, items=[], box=null, saved=null, usedSaved=null;
+var L=TXT.ru, topic=null, items=[], box=null, saved=null, usedSaved=null, inherited=[];
 
 function stats(){
   var s={total:items.length, done:0, first:0, errors:[]};
@@ -80,9 +80,29 @@ function stats(){
   return s;
 }
 
+/* Задание переехало в другую тему: забираем его результат оттуда
+   и вычёркиваем из старой темы, чтобы оно не считалось дважды. */
+function flushInherited(all){
+  inherited.forEach(function(src){
+    if(!src.moved) return;
+    var e=all[src.id];
+    if(!e || !(e.items instanceof Array)) return;
+    if(e.items.length!==src.items.length) return;   /* уже перенесли раньше */
+    var keep=[], removed=0;
+    src.items.forEach(function(it,i){ if(src.used[i]) removed++; else keep.push(it); });
+    if(!removed) return;
+    e.items=keep;
+    e.total=Math.max(0, (e.total||src.items.length)-removed);
+    e.done=keep.filter(function(x){ return x.d; }).length;
+    e.first=keep.filter(function(x){ return x.d && x.f===1; }).length;
+    e.errors=keep.filter(function(x){ return x.f===0; }).length;
+  });
+}
+
 function persist(){
   if(!topic) return;
   var s=stats(), all=read();
+  flushInherited(all);
   all[topic.id]={
     title:topic.title, subject:topic.subject,
     total:s.total, done:s.done, first:s.first, errors:s.errors.length,
@@ -207,9 +227,16 @@ var Uroki={
   init:function(o){
     topic=o; items=[];
     L=TXT[o.lang==='be'?'be':'ru'];
-    var e=read()[o.id];
+    var all=read(), e=all[o.id];
     saved=(e && e.items instanceof Array)? e.items : null;
     usedSaved={};
+    inherited=[];
+    (o.inherit instanceof Array ? o.inherit : []).forEach(function(id){
+      var src=all[id];
+      if(src && src.items instanceof Array && src.items.length){
+        inherited.push({id:id, items:src.items, used:{}, moved:0});
+      }
+    });
     return this;
   },
 
@@ -225,6 +252,17 @@ var Uroki={
       else {
         for(var k=0;k<saved.length;k++){
           if(!usedSaved[k] && saved[k] && saved[k].l===rec.label){ old=saved[k]; usedSaved[k]=1; break; }
+        }
+      }
+    }
+    /* не нашли у себя — ищем в теме, из которой задание переехало */
+    if(!old){
+      for(var m=0;m<inherited.length && !old;m++){
+        var src=inherited[m];
+        for(var j=0;j<src.items.length;j++){
+          if(!src.used[j] && src.items[j] && src.items[j].l===rec.label){
+            old=src.items[j]; src.used[j]=1; src.moved++; break;
+          }
         }
       }
     }
