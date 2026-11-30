@@ -10,6 +10,11 @@ var T={
       lockNoteHome:'Домашнее задание: и проверку, и подсказки открывает взрослый по коду.',
       pickFirst:'Сначала выбери вариант, потом нажми «Проверить».',
       waysHead:'Вот три рассуждения. Какое из них верное?',
+      splitTry:'Попробуй разложить сама — выбери вариант ниже.',
+      splitHead:'Разложи $n на два куска так, чтобы <b>оба</b> делились на $d нацело. Нажми вариант — я скажу, годится он или нет.',
+      splitAnd:'и', splitAdd:'→ сложи',
+      splitYes:'Годится: и $a, и $b делятся на $d нацело. Теперь раздели каждый кусок отдельно и сложи два результата.',
+      splitNo:'Не годится: $x на $d нацело не делится. Возьми круглый кусок поменьше и проверь снова.',
       wayOk:'Да, это верный ход мысли. ', wayNo:'Нет, так не получится. ',
       checkTitle:'Код для проверки', checkNote:'Проверку открывает взрослый. Позови маму или папу — они введут код.',
       checkNoteHome:'Домашнее задание. Проверку открывает взрослый.',
@@ -38,6 +43,11 @@ var T={
       lockNoteHome:'Дамашняе заданне: і праверку, і падказкі адкрывае дарослы па кодзе.',
       pickFirst:'Спачатку выберы варыянт, потым націсні «Праверыць».',
       waysHead:'Вось тры разважанні. Якое з іх правільнае?',
+      splitTry:'Паспрабуй разлажыць сама — выберы варыянт ніжэй.',
+      splitHead:'Раскладзі $n на два кускі так, каб <b>абодва</b> дзяліліся на $d націла. Націсні варыянт — я скажу, ці падыходзіць ён.',
+      splitAnd:'і', splitAdd:'→ складзі',
+      splitYes:'Падыходзіць: і $a, і $b дзеляцца на $d націла. Цяпер падзялі кожны кусок асобна і складзі два вынікі.',
+      splitNo:'Не падыходзіць: $x на $d націла не дзеліцца. Вазьмі круглы кусок меншы і праверʼ зноў.',
       wayOk:'Так, гэта правільны ход думкі. ', wayNo:'Не, так не атрымаецца. ',
       checkTitle:'Код для праверкі', checkNote:'Праверку адкрывае дарослы. Паклічы маму ці тату — яны ўвядуць код.',
       checkNoteHome:'Дамашняе заданне. Праверку адкрывае дарослы.',
@@ -107,6 +117,7 @@ function rungs(d, def){
   var r=[], h=d.help;
   if(h){
     if(h.ask) r.push({t:'ask', v:h.ask});
+    if(h.split) r.push({t:'split'});
     if(h.sample) r.push({t:'sample', v:h.sample});
     if(h.ways && h.ways.length) r.push({t:'ways'});
   } else {
@@ -114,6 +125,48 @@ function rungs(d, def){
   }
   if(!r.length && def) r.push({t:'ask', v:def});
   return r;
+}
+/* «Разложи сама»: ребёнок выбирает круглый кусок, страница только проверяет.
+   Ответ не называется — остаются два примера, которые надо решить и сложить. */
+function splitBox(st, d){
+  if(st.wrap.querySelector('.splitbox')) return;
+  var sp=d.help.split, n=sp.n, dv=sp.d;
+  var opts=sp.opts;
+  if(!opts){
+    opts=[]; var tens=Math.floor(n/10), good=0;
+    for(var t=tens;t>=1;t--){ if(t%dv===0){ good=t*10; break; } }
+    for(var t2=tens;t2>=1;t2--){ var T=t2*10; if(n-T>0 && Math.abs(T-good)<=20) opts.push(T); }
+    if(opts.indexOf(good)<0) opts.unshift(good);
+    opts.sort(function(a,b){ return b-a; });
+    opts=opts.slice(0,4);
+  }
+  var box=E('div','splitbox');
+  var hh=E('p','wh'); hh.innerHTML=L.splitHead.replace('$n',n).replace('$d',dv);
+  box.appendChild(hh);
+  var row=E('div','splits');
+  var why=E('p','split-why'); why.hidden=true;
+  var sum=E('div','split-sum'); sum.hidden=true;
+  opts.forEach(function(T){
+    var R=n-T;
+    var b=E('button','splitb', T+' '+L.splitAnd+' '+R); b.type='button';
+    b.addEventListener('click',function(){
+      var okT=(T%dv===0), okR=(R%dv===0);
+      if(okT && okR){
+        b.className='splitb ok';
+        why.innerHTML=L.splitYes.replace('$a',T).replace('$b',R).replace('$d',dv);
+        sum.innerHTML='<i>'+T+' : '+dv+' = ?</i><span>+</span><i>'+R+' : '+dv+' = ?</i><span>'+L.splitAdd+'</span>';
+        sum.hidden=false;
+      } else {
+        b.className='splitb bad';
+        why.innerHTML=L.splitNo.replace('$x', okT? R : T).replace('$d',dv);
+        sum.hidden=true;
+      }
+      why.hidden=false;
+    });
+    row.appendChild(b);
+  });
+  box.appendChild(row); box.appendChild(why); box.appendChild(sum);
+  st.wrap.appendChild(box);
 }
 function waysBox(st, d){
   if(st.wrap.querySelector('.ways')) return;
@@ -134,6 +187,7 @@ function helpStep(st, f, d, pre, def){
   if(!r.length){ say(f, pre+L.thinkAgain, pre? 'bad':'tip'); return; }
   var cur=r[Math.min(i, r.length-1)];
   st.hi=i+1;
+  if(cur.t==='split'){ say(f, pre+L.splitTry, pre? 'bad':'tip'); splitBox(st, d); return; }
   if(cur.t==='ways'){ say(f, pre+L.waysHead, pre? 'bad':'tip'); waysBox(st, d); return; }
   say(f, pre+(cur.t==='sample'? '\uD83D\uDCD8 ' : '\uD83D\uDCA1 ')+cur.v, pre? 'bad':'tip');
 }

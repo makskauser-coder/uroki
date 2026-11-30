@@ -112,7 +112,19 @@ u.underP{text-decoration:underline;text-decoration-style:double;text-underline-o
 /* ---- выбор варианта: сначала выбираем, проверка отдельно ---- */
 .opt.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 /* ---- подсказка-рассуждение: три пути, надо выбрать верный ---- */
-.ways{margin-top:12px;padding:14px;border-radius:14px;background:var(--accent-soft)}
+.ways,.splitbox{margin-top:12px;padding:14px;border-radius:14px;background:var(--accent-soft)}
+.splitbox .wh{margin:0 0 10px;font-family:var(--font-head);font-weight:600;font-size:16px}
+.splits{display:flex;flex-wrap:wrap;gap:8px}
+.splitb{font-family:var(--font-head);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.splitb.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.splitb.bad{border-color:var(--wrong);background:var(--wrong-soft);color:var(--wrong);opacity:.7}
+.split-why{font-size:15px;line-height:1.5;margin:10px 0 0;padding:10px 13px;border-radius:10px;background:var(--surface-2)}
+.split-sum{margin:9px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--font-head);font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.split-sum i{font-style:normal;background:var(--surface);border:2px dashed var(--line);border-radius:10px;padding:7px 12px}
+.pic{margin:12px 0 14px}
+.pic img{display:block;width:100%;max-width:460px;margin:0 auto;border-radius:14px;border:1px solid var(--line)}
+.pic.small img{max-width:230px}
+.pic figcaption{font-family:var(--font-head);font-size:13.5px;color:var(--muted);text-align:center;margin-top:8px}
 .ways .wh{font-family:var(--font-head);font-size:15px;font-weight:600;margin:0 0 10px}
 .wayb{display:block;width:100%;text-align:left;font-family:var(--font-body);font-size:15.5px;line-height:1.45;padding:11px 13px;margin:0 0 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .wayb:hover{border-color:var(--accent)}
