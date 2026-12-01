@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Доля</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/lesson.css?v=19">
-<link rel="stylesheet" href="assets/uroki.css?v=19">
+<link rel="stylesheet" href="assets/lesson.css?v=20">
+<link rel="stylesheet" href="assets/uroki.css?v=20">
 <style>
 .rib{display:flex;gap:6px;margin:12px 0 18px}
 .rib .seg{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px}
@@ -27,8 +27,8 @@
 .pic.fig img{max-width:190px;border:none}
 .pic.fig{margin:10px 0 0}
 </style>
-<script src="assets/uroki.js?v=19"></script>
-<script src="assets/lesson.js?v=19"></script>
+<script src="assets/uroki.js?v=20"></script>
+<script src="assets/lesson.js?v=20"></script>
 </head>
 <body>
 <div class="homebar"><a href="./">← Все уроки</a></div>
@@ -125,7 +125,7 @@ Lesson.audio([
 function fig(ex,name,alt){
   var f=document.createElement('figure'); f.className='pic fig';
   var im=document.createElement('img');
-  im.src='assets/img/'+name+'.jpg?v=19'; im.alt=alt; im.loading='lazy';
+  im.src='assets/img/'+name+'.jpg?v=20'; im.alt=alt; im.loading='lazy';
   f.appendChild(im); ex.card.appendChild(f);
 }
 
@@ -193,12 +193,12 @@ Lesson.clean('3','Задание 3',[
 /* ================= 4 ================= */
 var e4=Lesson.ex('4','Задание 4','Расставь скобки так, чтобы равенства были верными.',
  'Задание четвёртое. Расставь скобки так, чтобы равенства стали верными. Выражение одно и то же: пять плюс три умножить на восемь минус четыре. Но в первом случае должно получиться шестьдесят, а во втором семнадцать. Значит скобки надо ставить в разных местах. Подставляй скобки мысленно и считай, что получится.');
-Lesson.choice(e4,{q:'Где поставить скобки, чтобы получилось <b>60</b>?<br><i>5 + 3 · 8 − 4 = 60</i>',
+Lesson.choice(e4,{q:'Где поставить скобки, чтобы получилось <b>60</b>? &nbsp;<i>5 + 3 · 8 − 4 = 60</i>',
  opts:['(5 + 3) · 8 − 4','5 + 3 · (8 − 4)','5 + (3 · 8 − 4)'], a:0,
  help:{ask:'Результат большой — значит умножать надо не тройку, а число побольше. Подумай, какие два числа надо сложить <b>раньше</b> умножения, чтобы множитель вырос.'},
  why:'(5 + 3) · 8 − 4 = 8 · 8 − 4 = 64 − 4 = <b>60</b>.',
  no:{1:'Так получится 5 + 12 = 17, а нужно 60.',2:'Так получится 5 + 20 = 25.'}});
-Lesson.choice(e4,{q:'А где поставить скобки, чтобы получилось <b>17</b>?<br><i>5 + 3 · 8 − 4 = 17</i>',
+Lesson.choice(e4,{q:'А где поставить скобки, чтобы получилось <b>17</b>? &nbsp;<i>5 + 3 · 8 − 4 = 17</i>',
  opts:['5 + 3 · (8 − 4)','(5 + 3) · 8 − 4','(5 + 3) · (8 − 4)'], a:0,
  help:{ask:'Результат маленький — значит умножение должно дать немного. Посмотри, какие два числа можно вычесть <b>раньше</b> умножения, чтобы множитель уменьшился.'},
  why:'5 + 3 · (8 − 4) = 5 + 3 · 4 = 5 + 12 = <b>17</b>.',
@@ -260,7 +260,7 @@ var e7=Lesson.ex('7','Вопрос ?','На каком рисунке отрез
   ['otrezok-1','otrezok-2'].forEach(function(n,i){
     var f=document.createElement('figure'); f.className='pic fig';
     var im=document.createElement('img');
-    im.src='assets/img/'+n+'.jpg?v=19'; im.alt='Рисунок '+(i+1)+': отрезок с точками'; im.loading='lazy';
+    im.src='assets/img/'+n+'.jpg?v=20'; im.alt='Рисунок '+(i+1)+': отрезок с точками'; im.loading='lazy';
     var c=document.createElement('figcaption'); c.textContent='Рисунок '+(i+1);
     f.appendChild(im); f.appendChild(c); r.appendChild(f);
   });
