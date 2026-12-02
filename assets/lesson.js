@@ -134,9 +134,11 @@ function splitBox(st, d){
   var opts=sp.opts;
   if(!opts){
     opts=[]; var tens=Math.floor(n/10), good=0;
-    for(var t=tens;t>=1;t--){ if(t%dv===0){ good=t*10; break; } }
-    for(var t2=tens;t2>=1;t2--){ var T=t2*10; if(n-T>0 && Math.abs(T-good)<=20) opts.push(T); }
-    if(opts.indexOf(good)<0) opts.unshift(good);
+    /* самый большой круглый кусок, который делится нацело и оставляет остаток */
+    for(var t=tens;t>=1;t--){ var G=t*10; if(G%dv===0 && n-G>0){ good=G; break; } }
+    for(var t2=tens;t2>=1;t2--){ var T=t2*10; if(n-T>0 && (!good || Math.abs(T-good)<=20)) opts.push(T); }
+    if(good && opts.indexOf(good)<0) opts.unshift(good);
+    opts=opts.filter(function(x){ return x>0 && n-x>0; });
     opts.sort(function(a,b){ return b-a; });
     opts=opts.slice(0,4);
   }

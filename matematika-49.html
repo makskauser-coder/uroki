@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Доля</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/lesson.css?v=20">
-<link rel="stylesheet" href="assets/uroki.css?v=20">
+<link rel="stylesheet" href="assets/lesson.css?v=21">
+<link rel="stylesheet" href="assets/uroki.css?v=21">
 <style>
 .rib{display:flex;gap:6px;margin:12px 0 18px}
 .rib .seg{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px}
@@ -27,8 +27,8 @@
 .pic.fig img{max-width:190px;border:none}
 .pic.fig{margin:10px 0 0}
 </style>
-<script src="assets/uroki.js?v=20"></script>
-<script src="assets/lesson.js?v=20"></script>
+<script src="assets/uroki.js?v=21"></script>
+<script src="assets/lesson.js?v=21"></script>
 </head>
 <body>
 <div class="homebar"><a href="./">← Все уроки</a></div>
@@ -125,7 +125,7 @@ Lesson.audio([
 function fig(ex,name,alt){
   var f=document.createElement('figure'); f.className='pic fig';
   var im=document.createElement('img');
-  im.src='assets/img/'+name+'.jpg?v=20'; im.alt=alt; im.loading='lazy';
+  im.src='assets/img/'+name+'.jpg?v=21'; im.alt=alt; im.loading='lazy';
   f.appendChild(im); ex.card.appendChild(f);
 }
 
@@ -260,7 +260,7 @@ var e7=Lesson.ex('7','Вопрос ?','На каком рисунке отрез
   ['otrezok-1','otrezok-2'].forEach(function(n,i){
     var f=document.createElement('figure'); f.className='pic fig';
     var im=document.createElement('img');
-    im.src='assets/img/'+n+'.jpg?v=20'; im.alt='Рисунок '+(i+1)+': отрезок с точками'; im.loading='lazy';
+    im.src='assets/img/'+n+'.jpg?v=21'; im.alt='Рисунок '+(i+1)+': отрезок с точками'; im.loading='lazy';
     var c=document.createElement('figcaption'); c.textContent='Рисунок '+(i+1);
     f.appendChild(im); f.appendChild(c); r.appendChild(f);
   });
